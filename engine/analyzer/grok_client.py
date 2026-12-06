@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import json
 import os
+import re
 from dataclasses import dataclass, field
 from typing import Any
 
@@ -127,8 +128,13 @@ def _validate_grok_payload(payload: Any) -> tuple[str, str, list[str]]:
 
 
 def _sanitize_untrusted_text(text: str) -> str:
-    """Prevent untrusted document text from breaking out of the XML-style data fence."""
-    return text.replace("</UNTRUSTED_CASE_DATA>", "[/UNTRUSTED_CASE_DATA]")
+    """Prevent untrusted document text from breaking out of the XML-style data fence (case-insensitive)."""
+    return re.sub(
+        r"</\s*UNTRUSTED_CASE_DATA\s*>",
+        "[/UNTRUSTED_CASE_DATA]",
+        text,
+        flags=re.IGNORECASE,
+    )
 
 
 def _redact_api_error(exc: Exception) -> str:

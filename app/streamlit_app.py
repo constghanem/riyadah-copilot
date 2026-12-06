@@ -63,6 +63,11 @@ def inject_direction_css(is_rtl: bool) -> None:
     )
 
 
+def is_real_docs_upload_enabled() -> bool:
+    """Enforce explicit opt-in before accepting uploaded files."""
+    return os.getenv("RIYADAH_ALLOW_REAL_DOCS", "false").strip().lower() == "true"
+
+
 def main() -> None:
     lang_choice = st.sidebar.radio(
         "اللغة / Language",
@@ -138,13 +143,14 @@ def main() -> None:
                 override_metadata={"financial_reference_doc_id": fin_ref},
             )
     else:
-        allow_real = os.getenv("RIYADAH_ALLOW_REAL_DOCS", "false").lower() == "true"
+        allow_real = is_real_docs_upload_enabled()
         if not allow_real:
-            st.warning(
-                "وضع المستندات الحقيقية مغلق افتراضياً لحماية خصوصية العملاء. فعّل RIYADAH_ALLOW_REAL_DOCS=true بعد اعتماد سياسة الحفظ والإفصاح عن الإرسال لخدمة Grok، أو اختبر بملفات وهمية."
+            st.error(
+                "رفع المستندات الحقيقية مغلق افتراضياً لحماية خصوصية العملاء. لتفعيله، اضبط RIYADAH_ALLOW_REAL_DOCS=true بعد اعتماد سياسة الحفظ والإفصاح عن الإرسال لخدمة Grok، أو استخدم «حالات تجريبية وهمية» من القائمة الجانبية."
                 if is_ar
-                else "Real client document mode is disabled by default. Set RIYADAH_ALLOW_REAL_DOCS=true after confirming data handling & Grok API disclosure, or test with synthetic files."
+                else "Document upload mode is disabled by default to protect client confidentiality. Set RIYADAH_ALLOW_REAL_DOCS=true after confirming data handling and Grok API disclosure, or use Synthetic Example Cases from the sidebar."
             )
+            st.stop()
 
         applicant_profile = st.sidebar.selectbox(
             "صفة مقدم الطلب / Applicant Profile",
@@ -273,10 +279,10 @@ def render_report_ui(report: dict, *, is_ar: bool) -> None:
         col_ar, col_en = st.columns(2)
         with col_ar:
             st.subheader("الملخص التنفيذي (العربية)")
-            st.write(report["executive_summary"]["ar"])
+            st.text(report["executive_summary"]["ar"])
         with col_en:
             st.subheader("Executive Summary (English)")
-            st.write(report["executive_summary"]["en"])
+            st.text(report["executive_summary"]["en"])
 
     with tab4:
         st.markdown(f"**Ruleset Version:** `{report['ruleset_version']}`")
