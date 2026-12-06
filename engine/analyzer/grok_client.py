@@ -126,6 +126,24 @@ def _validate_grok_payload(payload: Any) -> tuple[str, str, list[str]]:
     return ar.strip(), en.strip(), [n.strip() for n in notes if n.strip()]
 
 
+def _sanitize_untrusted_text(text: str) -> str:
+    """Prevent untrusted document text from breaking out of the XML-style data fence."""
+    return text.replace("</UNTRUSTED_CASE_DATA>", "[/UNTRUSTED_CASE_DATA]")
+
+
+def _redact_api_error(exc: Exception) -> str:
+    """Return a safe, secret-free error summary without raw headers, URLs, or payloads."""
+    if isinstance(exc, httpx.HTTPStatusError):
+        return f"HTTPStatusError (HTTP {exc.response.status_code})"
+    if isinstance(exc, httpx.TimeoutException):
+        return "TimeoutException (Grok API request timed out)"
+    if isinstance(exc, httpx.RequestError):
+        return f"RequestError ({type(exc).__name__})"
+    if isinstance(exc, (json.JSONDecodeError, ValueError, KeyError, IndexError, TypeError)):
+        return f"InvalidResponseSchema ({type(exc).__name__})"
+    return f"UnexpectedError ({type(exc).__name__})"
+
+
 def generate_executive_summary(
     metadata: CaseMetadata,
     docs: list[DocumentRecord],
@@ -185,17 +203,18 @@ def generate_executive_summary(
             for f in findings
         ],
         "document_excerpts": [
-            {"doc_id": d.doc_id, "status": d.status, "excerpt": d.raw_text[:800]}
+            {"doc_id": d.doc_id, "status": d.status, "excerpt": _sanitize_untrusted_text(d.raw_text[:800])}
             for d in docs
             if d.status == "present"
         ],
     }
 
+    safe_json = _sanitize_untrusted_text(json.dumps(safe_case_data, ensure_ascii=False))
     user_message = (
         "Summarize the following case data into Arabic and English executive summaries "
         "with matching verified numbers.\n\n"
         "<UNTRUSTED_CASE_DATA>\n"
-        f"{json.dumps(safe_case_data, ensure_ascii=False)}\n"
+        f"{safe_json}\n"
         "</UNTRUSTED_CASE_DATA>"
     )
 
@@ -238,7 +257,7 @@ def generate_executive_summary(
             model=model,
             executive_summary_ar="تعذر توليد الملخص التنفيذي عبر Grok API. يظل التقرير الحسابي وجدول الجرد والملاحظات الموثّقة متاحة بالكامل.",
             executive_summary_en="Failed to generate executive summary via Grok API. The deterministic arithmetic audit, inventory, and findings remain fully available.",
-            error=f"{type(exc).__name__}: {exc}",
+            error=_redact_api_error(exc),
         )
     finally:
         if owns_client:
