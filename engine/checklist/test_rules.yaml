@@ -1,0 +1,10 @@
+ruleset_id: synthetic-test-extension
+ruleset_version: "2026.12.06-test-v1"
+verified_at: "2026-12-06"
+note: "Independent test ruleset for synthetic fixtures only. Never enabled in production mode."
+allowed_synthetic_activity_codes:
+  - code: "FIX-101"
+    description: "Synthetic training hardware + software integration activity"
+  - code: "FIX-303"
+    description: "Synthetic resource consumption monitoring software activity"
+synthetic_code_prefix: "FIX-"

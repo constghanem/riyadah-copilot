@@ -1,0 +1,65 @@
+ruleset_id: misa-entrepreneurial-official
+ruleset_version: "2026.12.06-official-v1"
+verified_at: "2026-12-06"
+sources:
+  - id: misa-guide-ar
+    title: "دليل المستثمر العربي — التسجيل للمنشآت الريادية"
+    url: "https://investsaudi.sa/documents/investor-guide/Investor-Guide_13-01-ar.pdf#page=55"
+    version: "13-01-ar"
+    section: "التسجيل للمنشآت الريادية"
+    verified_at: "2026-12-06"
+  - id: misa-guide-en
+    title: "MISA Investor Guide (English) — Registration for Entrepreneurial Establishments"
+    url: "https://misa.gov.sa/app/uploads/2026/06/Investor-Guide_13-02_en.pdf#page=55"
+    version: "13-02-en"
+    section: "5.1.2 Registration for Entrepreneurial Establishments"
+    verified_at: "2026-12-06"
+  - id: misa-faq
+    title: "MISA Frequently Asked Questions — Entrepreneurial Registration"
+    url: "https://misa.gov.sa/frequently-asked-questions/"
+    version: "2026-12"
+    section: "Entrepreneurial Registration & Support Letter"
+    verified_at: "2026-12-06"
+
+rules:
+  - rule_id: MISSING_SUPPORT
+    title_ar: "خطاب الدعم أو إثبات اعتماد المشروع من الجهة المشرفة"
+    title_en: "Support Letter / Endorsement from Accredited Incubator or Supervising Entity"
+    scope: official
+    axis: completeness
+    weight: 10
+    condition: "review_track == 'new_registration'"
+    required_evidence: "Attached D08 Support Letter identifying project, founders/ownership, activity description and code, and issuing entity."
+    severity: critical
+    source_url: "https://investsaudi.sa/documents/investor-guide/Investor-Guide_13-01-ar.pdf#page=55"
+    source_section: "التسجيل للمنشآت الريادية — المتطلبات الأساسية"
+    source_version: "13-01-ar"
+    verified_at: "2026-12-06"
+
+  - rule_id: MISSING_CONDITIONAL_NOC
+    title_ar: "خطاب عدم الممانعة للفرد المقيم في المملكة"
+    title_en: "No-Objection Letter (NOC) for Individual Resident in KSA"
+    scope: official
+    axis: completeness
+    weight: 8
+    condition: "applicant_profile == 'individual_resident_in_ksa'"
+    required_evidence: "Attached D07 No-Objection Letter from current employer/sponsor plus readable Iqama copy when applicant is a KSA resident individual."
+    severity: critical
+    source_url: "https://misa.gov.sa/app/uploads/2026/06/Investor-Guide_13-02_en.pdf#page=55"
+    source_section: "5.1.2 Registration for Entrepreneurial Establishments — Conditional Requirements"
+    source_version: "13-02-en"
+    verified_at: "2026-12-06"
+
+  - rule_id: ACTIVITY_CODE_MISSING
+    title_ar: "تحديد رقم النشاط الاقتصادي المعتمد"
+    title_en: "Economic Activity Code Specification"
+    scope: official
+    axis: identity_consistency
+    weight: 7
+    condition: "always"
+    required_evidence: "Explicit ISIC / activity code documented in Business Plan, Startup Brief, and Support Letter without fabricating an unverified official code."
+    severity: critical
+    source_url: "https://misa.gov.sa/app/uploads/2026/06/Investor-Guide_13-02_en.pdf#page=55"
+    source_section: "5.1.2 Registration for Entrepreneurial Establishments — Support Letter Activity Details"
+    source_version: "13-02-en"
+    verified_at: "2026-12-06"

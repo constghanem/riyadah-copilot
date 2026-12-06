@@ -1,0 +1,208 @@
+ruleset_id: incubator-internal-review
+ruleset_version: "2026.12.06-internal-v1"
+verified_at: "2026-12-06"
+
+axes:
+  completeness:
+    label_ar: "اكتمال المستندات وتطبيق قواعد الحالة"
+    label_en: "Document Completeness & Case Applicability"
+    max_points: 25
+  identity_consistency:
+    label_ar: "الهوية والملكية والنشاط واتساق الوصف"
+    label_en: "Entity Identity, Ownership, Activity & Scope Consistency"
+    max_points: 25
+  financial_accuracy:
+    label_ar: "صحة الأرقام والافتراضات المرجعية"
+    label_en: "Financial Accuracy & Reference Assumptions"
+    max_points: 25
+  commercial_readiness:
+    label_ar: "وضوح الابتكار والسوق ونموذج العمل"
+    label_en: "Innovation, Market & Business Model Clarity"
+    max_points: 15
+  team_execution:
+    label_ar: "الفريق والجدول التنفيذي"
+    label_en: "Team & Execution Timeline"
+    max_points: 10
+
+rules:
+  - rule_id: INTERNAL_CORE_DOCS
+    title_ar: "اكتمال حزمة المراجعة الداخلية الأساسية (D01–D05)"
+    title_en: "Core Incubator Review Package Completeness (D01–D05)"
+    scope: internal
+    axis: completeness
+    weight: 5
+    condition: "always"
+    required_evidence: "Business Plan (D01), Feasibility Study (D02), Pitch Deck (D03), Financial Analysis (D04), and Startup Brief (D05) present and readable."
+    severity: important
+    source_url: "internal://incubator-policy/package-checklist"
+    source_section: "Core Internal Review Package"
+    source_version: "internal-v1"
+    verified_at: "2026-12-06"
+
+  - rule_id: INTERNAL_LOI_GAP
+    title_ar: "خطاب النوايا (متطلب داخلي للحاضنة)"
+    title_en: "Letter of Intent (Incubator Internal Policy)"
+    scope: internal
+    axis: completeness
+    weight: 2
+    condition: "always"
+    required_evidence: "Attached D06 Letter of Intent per incubator internal preparation checklist (not attributed to MISA unless separately required)."
+    severity: important
+    source_url: "internal://incubator-policy/loi"
+    source_section: "Incubator Internal File — D06"
+    source_version: "internal-v1"
+    verified_at: "2026-12-06"
+
+  - rule_id: ENTITY_STATUS_MISMATCH
+    title_ar: "اتساق حالة تأسيس المنشأة عبر المستندات"
+    title_en: "Entity Formation Status Consistency Across Documents"
+    scope: internal
+    axis: identity_consistency
+    weight: 6
+    condition: "always"
+    required_evidence: "Consistent legal status (reserved name / under formation vs registered entity) across D01–D08."
+    severity: critical
+    source_url: "internal://incubator-policy/consistency"
+    source_section: "Identity & Legal Status"
+    source_version: "internal-v1"
+    verified_at: "2026-12-06"
+
+  - rule_id: OWNERSHIP_CONSISTENCY
+    title_ar: "اتساق حصص الملكية والشركاء"
+    title_en: "Ownership Split & Partner Consistency"
+    scope: internal
+    axis: identity_consistency
+    weight: 6
+    condition: "always"
+    required_evidence: "Exact match of ownership shares summing to 100% across Business Plan, Pitch Deck, Startup Brief, and Support Letter."
+    severity: critical
+    source_url: "internal://incubator-policy/consistency"
+    source_section: "Ownership & Equity"
+    source_version: "internal-v1"
+    verified_at: "2026-12-06"
+
+  - rule_id: PRODUCT_SCOPE_MISMATCH
+    title_ar: "اتساق نطاق المنتج والإطلاق بين المستندات"
+    title_en: "Product & Launch Scope Consistency"
+    scope: internal
+    axis: identity_consistency
+    weight: 6
+    condition: "always"
+    required_evidence: "Consistent launch modules, tracks, and deliverable counts across D01, D03, D05, and D06."
+    severity: important
+    source_url: "internal://incubator-policy/consistency"
+    source_section: "Product & Launch Scope"
+    source_version: "internal-v1"
+    verified_at: "2026-12-06"
+
+  - rule_id: FORMULA_MISMATCH
+    title_ar: "التحقق الحسابي من المعادلات والنسب في التحليل المالي"
+    title_en: "Financial Table Formula & Percentage Verification"
+    scope: internal
+    axis: financial_accuracy
+    weight: 8
+    condition: "always"
+    required_evidence: "Percentage-based fees, revenue totals, unit-price products, and net profit formulas match Decimal recalculation."
+    severity: critical
+    source_url: "internal://incubator-policy/financial-audit"
+    source_section: "Arithmetic & Formula Audit"
+    source_version: "internal-v1"
+    verified_at: "2026-12-06"
+
+  - rule_id: VALUATION_MISMATCH
+    title_ar: "تطابق معادلة التقييم الاسترشادي مع المرجع المالي"
+    title_en: "Valuation Formula Alignment with Financial Reference"
+    scope: internal
+    axis: financial_accuracy
+    weight: 6
+    condition: "has_valuation_formula"
+    required_evidence: "Stated valuation in Pitch Deck matches the written valuation formula applied to Financial Analysis reference figures."
+    severity: critical
+    source_url: "internal://incubator-policy/financial-audit"
+    source_section: "Valuation Cross-Check"
+    source_version: "internal-v1"
+    verified_at: "2026-12-06"
+
+  - rule_id: MIN_CASH_MISMATCH
+    title_ar: "اتساق أدنى رصيد نقدي مذكور مع الجدول الربع سنوي"
+    title_en: "Minimum Cash Balance Consistency with Periodic Cash Table"
+    scope: internal
+    axis: financial_accuracy
+    weight: 6
+    condition: "has_cash_table"
+    required_evidence: "Narrative minimum cash figure matches the lowest observed periodic cash balance without claiming unobserved monthly minimums."
+    severity: critical
+    source_url: "internal://incubator-policy/financial-audit"
+    source_section: "Cash Flow & Liquidity Audit"
+    source_version: "internal-v1"
+    verified_at: "2026-12-06"
+
+  - rule_id: UNIT_COST_MISMATCH
+    title_ar: "تطابق تكلفة الوحدة مع إجمالي التكلفة التشغيلية"
+    title_en: "Unit Cost Multiplication Verification"
+    scope: internal
+    axis: financial_accuracy
+    weight: 5
+    condition: "has_unit_cost"
+    required_evidence: "Active subscriber/unit volume multiplied by stated unit cost equals stated total support/operating cost."
+    severity: critical
+    source_url: "internal://incubator-policy/financial-audit"
+    source_section: "Unit Economics Audit"
+    source_version: "internal-v1"
+    verified_at: "2026-12-06"
+
+  - rule_id: COMMERCIAL_PROBLEM_INNOVATION
+    title_ar: "وضوح المشكلة والحل وعنصر الابتكار"
+    title_en: "Problem, Solution & Innovation Clarity"
+    scope: internal
+    axis: commercial_readiness
+    weight: 8
+    condition: "always"
+    required_evidence: "Clear problem statement, product value proposition, and concrete differentiation/innovation element."
+    severity: important
+    source_url: "internal://incubator-policy/commercial"
+    source_section: "Innovation & Value Proposition"
+    source_version: "internal-v1"
+    verified_at: "2026-12-06"
+
+  - rule_id: COMMERCIAL_MARKET_MODEL
+    title_ar: "وضوح السوق المستهدف ونموذج الإيرادات"
+    title_en: "Target Market & Revenue Model Clarity"
+    scope: internal
+    axis: commercial_readiness
+    weight: 7
+    condition: "always"
+    required_evidence: "Defined target customer segment, initial geography/pilot plan, and revenue/pricing mechanics."
+    severity: important
+    source_url: "internal://incubator-policy/commercial"
+    source_section: "Market & Revenue Model"
+    source_version: "internal-v1"
+    verified_at: "2026-12-06"
+
+  - rule_id: TEAM_DETAILS_MISSING
+    title_ar: "اكتمال بيانات المؤسسين والأدوار والخبرات"
+    title_en: "Founder Identities, Roles & Experience Completeness"
+    scope: internal
+    axis: team_execution
+    weight: 6
+    condition: "always"
+    required_evidence: "Named founders, assigned roles, relevant background, and designated contact person with no blank placeholders."
+    severity: important
+    source_url: "internal://incubator-policy/team"
+    source_section: "Founding Team Readiness"
+    source_version: "internal-v1"
+    verified_at: "2026-12-06"
+
+  - rule_id: EXECUTION_TIMELINE
+    title_ar: "وضوح واتساق الجدول التنفيذي والإطلاق"
+    title_en: "Execution Milestones & Launch Timeline Consistency"
+    scope: internal
+    axis: team_execution
+    weight: 4
+    condition: "always"
+    required_evidence: "Consistent prototype, pilot, and launch dates across Business Plan, Feasibility Study, and Pitch Deck."
+    severity: important
+    source_url: "internal://incubator-policy/team"
+    source_section: "Execution Roadmap"
+    source_version: "internal-v1"
+    verified_at: "2026-12-06"
